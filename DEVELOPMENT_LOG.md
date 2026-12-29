@@ -44,3 +44,11 @@
     * Simulator:	Coordinates the components and manages the simulation.
 
   ~ Modular software design - It promotes extensibility and makes testing easier. <br/>
+
+
+
+
+12/27/2026 - Documentation
+
+I added 'PROJECT_REQUIREMENTS.md' and updated 'PROJECT_PLAN.md' to docs/.
+Next phase in the development process is to define the architecture of the different components and how they should interact with each other.
