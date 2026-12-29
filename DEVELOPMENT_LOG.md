@@ -1,6 +1,6 @@
-12/26/2026 - Design process
+# 12/26/2026 - Design process
 
-# -- Design decisions --
+## -- Design decisions --
 
 ### DESIGN DECISION #1 (Movements)
   The robot will move in 4 directions (up, doen, left, and right). Moving diagonally could be introduced in a later version of the project. <br/>
@@ -43,12 +43,57 @@
     * Robot:	Maintains its position and performs movements.
     * Simulator:	Coordinates the components and manages the simulation.
 
-  ~ Modular software design - It promotes extensibility and makes testing easier. <br/>
+  ~ Modular software design - It promotes extensibility and makes testing easier. <br/><br/>
 
 
+---
 
-
-12/27/2026 - Documentation
+# 12/27/2026 - Documentation
 
 I added 'PROJECT_REQUIREMENTS.md' and updated 'PROJECT_PLAN.md' to docs/.
-Next phase in the development process is to define the architecture of the different components and how they should interact with each other.
+Next phase in the development process is to define the architecture of the different components and how they should interact with each other.<br/><br/>
+
+
+---
+
+
+# 12/28/2026 - Design the Environment component interface
+
+The objectives are:
+  - -How should the data be represented (best-suited data structure)?
+  - -What operations should the component perform (Responsibilities)?
+  - -How should other components interact with each other? What would be implemented in its Interface? 
+  - -How will we verify correctness (testing)?
+
+#### Matter 01 - How should the 2D Grid be represented inside 'Environment'? <br/>
+
+
+I think using a dynamic 2d array could be an optimal choice. It offers flexible dimensions ad we only allocate memory for the work we do and free when it is no longer needed, however this requires careful memory management. Furthermore, a fixed array size doesn't do well with changes, extensibility, or scalabity.<br/>
+**Solution** -> use C++ std::vector<std::vector<?>>. It is a dynamic 2d array (uses dynamic memory allocation) and unlike manually allocated arrays, it automatically manage the allocated memory but it introduces some memory overhead.<br/>
+So for the Simulator, we can create environments of different size without worrying about memory management.<br/>
+
+### DESIGN DECISION #6
+
+Environment representation: std::vector<std::vector<int>><br/><br/>
+
+-Suppose the Pathfinder wants to determine whether a position is traversable, then it asks the Environment component.<br/>
+-> The Environment checks whether the coordinate is within the grid boundaries and whether the cell contains an obstacle (hence provides operations for checking using encapsulation).<br/><br/>
+
+## Environment Component's Interface
+
+| Operation | Function |
+| :---: | :---: |
+| isWithinBounds() | Checks whether coordinates are valid.  |
+| isTraversable()	| Checks whether a position can be occupied. |
+| addObstacle()	| Places an obstacle at a valid position. |
+| removeObstacle() | Removes an existing obstacle. |
+| getRows()	| Returns the environment's height. |
+| getColumns() | Returns the environment's width. |
+
+#### Error Handling <br/>
+Using error handling through exception would be safer and more explicit to why the operation failed is reasonable but requires proper exception handling. <br/>
+**IMPORTANT** -  Exceptions are useful for exceptional failures, while return values (False) often work better for expected outcomes. <br/><br/>
+
+
+---
+
