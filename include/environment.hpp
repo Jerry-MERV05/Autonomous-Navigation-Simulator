@@ -21,7 +21,7 @@ class Environment {
         int getColumns();
         int getRows();
 
-        Environment(int rows, int columns) : twoDGrid(rows, vector<int>(columns, 0)) {};
+        Environment(int rows, int columns);
 };
 
 #endif
