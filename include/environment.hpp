@@ -5,7 +5,7 @@
 
 using namespace std;
 
-class environment {
+class Environment {
     private:
         vector<vector<int>> twoDGrid;
 
@@ -20,6 +20,8 @@ class environment {
         bool isTraversable();
         int getColumns();
         int getRows();
+
+        Environment(int rows, int columns);
 };
 
 #endif
