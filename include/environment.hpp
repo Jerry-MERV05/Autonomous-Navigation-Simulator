@@ -9,6 +9,9 @@ class environment {
     private:
         vector<vector<int>> twoDGrid;
 
+        int rows;
+        int columns;
+
         void addObstacle();
         void removeObstacle();
 
