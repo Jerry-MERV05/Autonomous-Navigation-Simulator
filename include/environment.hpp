@@ -2,6 +2,7 @@
 #define ENVIRONMENT_HEADER_HPP
 
 #include <vector>
+#include <tuple>
 
 using namespace std;
 
@@ -12,12 +13,12 @@ class Environment {
         int rows;
         int columns;
 
-        void addObstacle();
-        void removeObstacle();
+        void addObstacle(const tuple<int, int>& coordinate);
+        void removeObstacle(const tuple<int, int>& coordinate);
 
     public:
-        bool isWithinBounds();
-        bool isTraversable();
+        bool isWithinBounds(const tuple<int, int>& coordinate);
+        bool isTraversable(const tuple<int, int>& coordinate);
         int getColumns();
         int getRows();
 
