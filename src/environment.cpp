@@ -7,7 +7,7 @@
 using namespace std;
 
 namespace{
-    size_t checkDimensions(int value){
+    size_t checkDimensions(const int value) const{
         if (value < 0 )
         {
             throw invalid_argument("Grid dimensions cannot be negative");
@@ -25,25 +25,27 @@ void Environment::addObstacle(const tuple<int, int>& coordinate){
     int x = get<0>(coordinate);
     int y = get<1>(coordinate);
 
-    if (isWithinBounds({x, y}))
+    if (!isWithinBounds({x, y}))
     {
-        twoDGrid[y][x] = 1;
+        throw out_of_range("Obstacle coordinates are outside the grid");
     }
     
+    twoDGrid[y][x] = 1;
 }
 
 void Environment::removeObstacle(const tuple<int, int>& coordinate){
     int x = get<0>(coordinate);
     int y = get<1>(coordinate);
 
-    if (isWithinBounds({x, y}))
+    if (!isWithinBounds({x, y}))
     {
-        twoDGrid[y][x] = 0;
+        throw out_of_range("Obstacle coordinates are outside the grid");
     }
 
+    twoDGrid[y][x] = 0;
 }
 
-bool Environment::isWithinBounds(const tuple<int, int>& coordinate){
+bool Environment::isWithinBounds(const tuple<int, int>& coordinate) const{
     int x = get<0>(coordinate);
     int y = get<1>(coordinate);
 
@@ -51,17 +53,17 @@ bool Environment::isWithinBounds(const tuple<int, int>& coordinate){
     
 }
 
-bool Environment::isTraversable(const tuple<int, int>& coordinate){
+bool Environment::isTraversable(const tuple<int, int>& coordinate) const{
     int x = get<0>(coordinate);
     int y = get<1>(coordinate);
 
     return isWithinBounds({x, y}) && twoDGrid[y][x] != 1;
 }
 
-int Environment::getColumns(){
+int Environment::getColumns() const{
     return columns;
 }
 
-int Environment::getRows(){
+int Environment::getRows() const{
     return rows;
 }
