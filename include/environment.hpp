@@ -23,10 +23,9 @@ class Environment {
         int rows; // x
         int columns; // y
 
+    public:
         void addObstacle(const tuple<int, int>& coordinate); // Places an obstacle at a valid position
         void removeObstacle(const tuple<int, int>& coordinate); // Removes an existing obstacle at a valid position
-
-    public:
         bool isWithinBounds(const tuple<int, int>& coordinate); // Checks whether coordinates are valid
         bool isTraversable(const tuple<int, int>& coordinate); // Checks whether a given coordinate is traversable (not occupied)
         int getColumns(); // Returns the width of the environment
