@@ -10,6 +10,8 @@ class Robot {
     private:
         tuple<int, int> position; // Robot's current position withing the 2d environment
         const Environment& env; // A reference to the current environment being simulated
+
+        bool checkDistance(const tuple<int, int> coordinate) const; // Returns whether a target coordinate is exactly one cell away.
     
     public:
         tuple<int, int> getPosition() const; // Returns the Robot's current coordinates.
@@ -19,4 +21,3 @@ class Robot {
 };
 
 #endif // ROBOT_HEADER_HPP
-
