@@ -9,7 +9,7 @@ using namespace std;
 namespace{ // **Makes the helper function available throughout environment.cpp but keeps it private to that source file, avoiding name conflicts with other files.
 
     /*This helper function prevents a negative number from becoming a huge positive size for twoDGrid*/
-    size_t checkDimensions(const int value) const{
+    size_t checkDimensions(const int value) {
         if (value < 0 )
         {
             throw invalid_argument("Grid dimensions cannot be negative");
