@@ -1,1 +1,22 @@
+#ifndef ROBOT_HEADER_HPP
+#define ROBOT_HEADER_HPP
+
+#include "environment.hpp"
+#include <tuple>
+
+using namespace std;
+
+class Robot {
+    private:
+        tuple<int, int> position; // Robot's current position withing the 2d environment
+        const Environment& env; // A reference to the current environment being simulated
+    
+    public:
+        tuple<int, int> getPosition(); // Returns the Robot's current coordinates.
+        bool moveTo(const tuple<int, int> coordinate); // Returns completion status of progression throughout the env (T/F)
+
+        Robot(const Environment& environment); // Constructor to establish the environment and initialize the robot's position
+};
+
+#endif // ROBOT_HEADER_HPP
 
