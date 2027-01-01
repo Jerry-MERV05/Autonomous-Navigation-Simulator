@@ -175,6 +175,7 @@ Additionally, the Robot should receive an Environment reference during construct
 | :---: | :---: |
 | getPosition() | Returns the Robot's current coordinates.  |
 | moveTo() | Returns whether a move was successful. |
+| checkDistance() | Returns whether a target coordinate is exactly one cell away. |
 
 
 ---
@@ -191,8 +192,12 @@ Additionally, the Robot should receive an Environment reference during construct
 ### DESIGN DECISION #12
 For Version 1:
 
-    Simulator: Stores the path and coordinates movement.
+    Simulator: Stores the path, coordinates movement, and specifies the starting position instead (revised).
     Pathfinder: Calculates or recalculates the path when requested.
     Robot: Maintains its current position and executes individual movements.
     
+I added a checkDistance() as a private member function to ensure movements of exactly 1 cell.
+
+Challenge: I realized my constructor initializes the robot at (0, 0), but what if the position is occupied or the environment is empty? So I am considering that the simulator specifies the starting position instead. <br/><br/>
+
 
