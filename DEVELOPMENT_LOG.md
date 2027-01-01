@@ -198,6 +198,14 @@ For Version 1:
     
 I added a checkDistance() as a private member function to ensure movements of exactly 1 cell.
 
-Challenge: I realized my constructor initializes the robot at (0, 0), but what if the position is occupied or the environment is empty? So I am considering that the simulator specifies the starting position instead. <br/><br/>
+Challenge: I realized my constructor initializes the robot at (0, 0), but what if the position is occupied or the environment is empty? So I am considering that the simulator specifies the starting position instead. <br/>
+Additionally, The Simulator should ensure that it provides a valid starting position, however, Copilot recommended that Robot also validates the position during construction because I might eventually create a Robot independently of Simulator and besides, it ensures integrity.<br/>
 
+    *****IMPORTANT***** checkDistance() uses integer subtraction, hence extreme integer coordinates could cause signed integer overflow for extremely large environments. This should be an acknowledged limitation for the project.
+
+
+---
+
+
+# 01/01/2027 - Testing 1 (Environment + Robot) & Happy New Year
 
