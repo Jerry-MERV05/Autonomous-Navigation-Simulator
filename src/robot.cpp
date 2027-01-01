@@ -1,10 +1,17 @@
 #include "../include/robot.hpp"
 #include "../include/environment.hpp"
 #include <cmath>
+#include <stdexcept>
 
 using namespace std;
 
-Robot::Robot(const Environment& environment, tuple<int, int> pos) : position(pos), env(environment){} // Robot constructor
+Robot::Robot(const Environment& environment, tuple<int, int> pos) : position(pos), env(environment){
+    if (!env.isTraversable(position))
+    {
+        throw invalid_argument("Initial robot position is invalid or not traversable");
+    }
+    
+} // Robot constructor
 
 bool Robot::checkDistance(const tuple<int, int> coordinate) const{
     int d; // Stores the combine Manhattan distance 
@@ -26,7 +33,7 @@ tuple<int, int> Robot::getPosition() const{
 
 bool Robot::moveTo(const tuple<int, int> coordinate){
     // Validates coordinates with the environment and prevents jumps by moving exactly 1 cell
-    if (env.isWithinBounds(coordinate) && env.isTraversable(coordinate) && checkDistance(coordinate))
+    if (env.isTraversable(coordinate) && checkDistance(coordinate))
     {
         position = coordinate; // Update Robot position
 
