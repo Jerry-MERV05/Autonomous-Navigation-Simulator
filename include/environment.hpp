@@ -26,12 +26,13 @@ class Environment {
     public:
         void addObstacle(const tuple<int, int>& coordinate); // Places an obstacle at a valid position
         void removeObstacle(const tuple<int, int>& coordinate); // Removes an existing obstacle at a valid position
-        bool isWithinBounds(const tuple<int, int>& coordinate); // Checks whether coordinates are valid
-        bool isTraversable(const tuple<int, int>& coordinate); // Checks whether a given coordinate is traversable (not occupied)
-        int getColumns(); // Returns the width of the environment
-        int getRows(); // Returns the height of the environment
+        bool isWithinBounds(const tuple<int, int>& coordinate) const; // Checks whether coordinates are valid
+        bool isTraversable(const tuple<int, int>& coordinate) const; // Checks whether a given coordinate is traversable (not occupied)
+        int getColumns() const; // Returns the width of the environment
+        int getRows() const; // Returns the height of the environment
 
         Environment(int rows, int columns); // Constructor to initialize the 2D sapce environment
 };
 
 #endif
+ 
