@@ -161,14 +161,15 @@ Therefore, it returns true on success or false on failure.
 
 Additionally, the Robot should receive an Environment reference during construction and keep it for future movement checks. This keeps the code simple and reduces overhead.
 
-### Design Decision #10 (Environment Dependency)
+### DESIGN DECISION #10 (Environment Dependency)
 
   1) Robot stores a reference to Environment.
   2) The reference is initialized through Robot's constructor.
   3) Robot can query Environment but cannot modify it through this reference.
   4) Simulator creates Environment before Robot.
 
-## Robot Component's Interface
+### DESIGN DECISION #11
+#### Robot Component's Interface
 
 | Operation | Function |
 | :---: | :---: |
