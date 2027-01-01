@@ -12,10 +12,10 @@ class Robot {
         const Environment& env; // A reference to the current environment being simulated
     
     public:
-        tuple<int, int> getPosition(); // Returns the Robot's current coordinates.
+        tuple<int, int> getPosition() const; // Returns the Robot's current coordinates.
         bool moveTo(const tuple<int, int> coordinate); // Returns completion status of progression throughout the env (T/F)
 
-        Robot(const Environment& environment); // Constructor to establish the environment and initialize the robot's position
+        Robot(const Environment& environment, tuple<int, int> pos); // Constructor to establish the environment and initialize the robot's position
 };
 
 #endif // ROBOT_HEADER_HPP
