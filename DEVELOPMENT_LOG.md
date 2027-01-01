@@ -173,8 +173,8 @@ Additionally, the Robot should receive an Environment reference during construct
 
 | Operation | Function |
 | :---: | :---: |
-| getPosition() | Get a position from pathfinder's returned path sequence.  |
-| move() | Returns whether a move was successful. |
+| getPosition() | Returns the Robot's current coordinates.  |
+| moveTo() | Returns whether a move was successful. |
 
 
 ---
@@ -182,4 +182,17 @@ Additionally, the Robot should receive an Environment reference during construct
 
 # 12/31/2026 - Implementation (Robot)
 
+
+! During implementation, I was thinking whether we should getPosition() by extracting the first position in the array of position sequence passed by pathfinder. In that case we would also need a private attribute representing the path to follow (and this one can be a copy) and whenever a move is successful we wpuld remove the first element of our 'path' (acting as a queue).<br/>
+**BUT** Copilot recommended that getPosition() return the Robot's stored current position instead, independently of its path. My proposal introduces another responsibility and generates another scenario, which I will later consider if I want Robot to execute navigation plans more independently.
+
+  * Also, supposing the robot is halfway through its path when a new obstacle appears, the simulator should decide whether the remaining path needs to be recalculated. 
+
+### DESIGN DECISION #12
+For Version 1:
+
+    Simulator: Stores the path and coordinates movement.
+    Pathfinder: Calculates or recalculates the path when requested.
+    Robot: Maintains its current position and executes individual movements.
+    
 
