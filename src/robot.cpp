@@ -1,20 +1,34 @@
 #include "../include/robot.hpp"
 #include "../include/environment.hpp"
-
-#include <vector>
+#include <cmath>
 
 using namespace std;
 
-Robot::Robot(const Environment& environment) : position (0, 0), env(environment){}
+Robot::Robot(const Environment& environment, tuple<int, int> pos) : position(pos), env(environment){} // Robot constructor
 
-tuple<int, int> Robot::getPosition(){
-    return position;
+bool Robot::checkDistance(const tuple<int, int> coordinate) const{
+    int d; // Stores the combine Manhattan distance 
+
+    tuple<int, int> to = coordinate; // Target coordinate
+    tuple<int, int> from = position; // Robot's current position
+
+    int dx = get<0>(to) - get<0>(from); // x_2-x_1
+    int dy = get<1>(to) - get<1>(from); // y_2-y_1
+
+    d = abs(dx) + abs(dy);
+
+    return d == 1; // Retruns whether it is exactly one cell away
+};
+
+tuple<int, int> Robot::getPosition() const{
+    return position; // Returns the Robot's current coordinates.
 }; 
 
 bool Robot::moveTo(const tuple<int, int> coordinate){
-    if (env.isWithinBounds(coordinate) && env.isTraversable(coordinate))
+    // Validates coordinates with the environment and prevents jumps by moving exactly 1 cell
+    if (env.isWithinBounds(coordinate) && env.isTraversable(coordinate) && checkDistance(coordinate))
     {
-        position = coordinate;
+        position = coordinate; // Update Robot position
 
         return true;
     }
